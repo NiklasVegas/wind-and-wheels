@@ -17,7 +17,6 @@ class WeatherServiceTest {
     @Test
     void shouldConvertHourlyWeatherData() {
 
-        // Hier kommt dein Test hin
         HourlyData hourly = new HourlyData(
                 List.of("2026-11-21T10:00", "2026-11-21T11:00"),
                 List.of(15.0, 17.0),

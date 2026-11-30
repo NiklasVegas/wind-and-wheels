@@ -53,16 +53,13 @@ public class WeatherForecastRepositoryTest {
         // 4. Gespeicherte Daten wieder auslesen
         List<WeatherForecastEntity> result =
                 weatherForecastRepository
-                        .findByLocationIdOrderByForecastTimeAsc(kiel);
+                        .findByLocationOrderByForecastTimeAsc(kiel);
 
         // 5. Prüfen
         assertEquals(1, result.size());
 
-        // TODO: Temperatur überprüfen
         assertEquals(40,result.getFirst().getTemperature());
-        // TODO: Windgeschwindigkeit überprüfen
         assertEquals(41,result.getFirst().getWindSpeed());
-        // TODO: Vorhersagezeitpunkt überprüfen
         assertEquals(LocalDateTime.of(2012,12,12,12,12),result.getFirst().getForecastTime());
     }
 }

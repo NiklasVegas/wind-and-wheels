@@ -31,7 +31,7 @@ public class WeatherController {
     }
 
     @PostMapping("/api/weather/refresh")
-    public void refreshWeather() {weatherPersistenceService.refreshKielForecast();}
+    public void refreshWeather() {weatherPersistenceService.refreshKielForecast(weatherPersistenceService.getForecasts());}
 
     @GetMapping("/api/weather/stored")
     public WeatherResponse getStoredWeather() {return weatherPersistenceService.getStoredKielForecast();}

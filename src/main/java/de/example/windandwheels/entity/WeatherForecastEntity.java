@@ -20,8 +20,8 @@ public class WeatherForecastEntity {
         return id;
     }
 
-    public LocationEntity getLocationId() {
-        return locationId;
+    public LocationEntity getLocation() {
+        return location;
     }
 
     public LocalDateTime getForecastTime() {
@@ -72,23 +72,25 @@ public class WeatherForecastEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "location_id", nullable = false)
-    private LocationEntity locationId;
-    @Column(name = "forecast_time")
+    @JoinColumn(name = "location", nullable = false)
+    private LocationEntity location;
+    @Column(name = "forecast_time", nullable = false)
     private LocalDateTime forecastTime;
+    @Column(name = "temperature", nullable = false)
     private double temperature;
-    @Column(name = "wind_speed")
+    @Column(name = "wind_speed", nullable = false)
     private double windSpeed;
-    @Column(name = "wind_gusts")
+    @Column(name = "wind_gusts", nullable = false)
     private double windGusts;
-    @Column(name = "precipitation_probability")
+    @Column(name = "precipitation_probability", nullable = false)
     private int precipitationProbability;
+    @Column(name = "fetchedAt", nullable = false)
     private Instant fetchedAt;
 
 
 
     public WeatherForecastEntity(LocationEntity locationId, LocalDateTime forecastTime, double temperature, double windSpeed, double windGusts, int precipitationProbability, Instant fetchedAt) {
-        this.locationId = locationId;
+        this.location = locationId;
         this.forecastTime = forecastTime;
         this.temperature = temperature;
         this.windSpeed = windSpeed;
@@ -112,7 +114,8 @@ public class WeatherForecastEntity {
             this.windSpeed = windSpeed;
             this.windGusts = windGusts;
             this.precipitationProbability = precipitationProbability;
-            this.fetchedAt = Instant.now();
+
         }
+        this.fetchedAt = Instant.now();
     }
 }

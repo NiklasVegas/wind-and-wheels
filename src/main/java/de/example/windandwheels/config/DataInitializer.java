@@ -17,14 +17,11 @@ public class DataInitializer implements CommandLineRunner {
     @Override
     public void run(String... args) {
 
-        // TODO: Prüfen, ob Kiel existiert
        boolean kielExists =  locationRepository.existsByName("Kiel");
 
-        // TODO: Falls nicht, Kiel erstellen
         if(!kielExists) {
             LocationEntity kiel = new LocationEntity("Kiel", 54.32, 10.14);
             locationRepository.save(kiel);
         }
-        // TODO: Kiel in der Datenbank speichern
     }
 }

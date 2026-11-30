@@ -37,7 +37,7 @@ public class WeatherPersistenceService {
                 ));
         List<WeatherForecastEntity> entities =
                 weatherForecastRepository
-                        .findByLocationIdOrderByForecastTimeAsc(kiel);
+                        .findByLocationOrderByForecastTimeAsc(kiel);
         List<WeatherForecast> forecasts = createForecasts(entities);
         return new WeatherResponse("Kiel", forecasts);
     }
@@ -52,8 +52,14 @@ public class WeatherPersistenceService {
         }
         return forecasts;
     }
+
+
+    public List<WeatherForecast> getForecasts(){
+        List<WeatherForecast> forecasts = weatherService.getForecast();
+        return forecasts;
+    }
     @Transactional
-    public void refreshKielForecast(){
+    public void refreshKielForecast(List<WeatherForecast> forecasts){
 
         //Prüfen, ob Kiel existiert
         LocationEntity kiel = locationRepository.findByName("Kiel")
@@ -62,7 +68,7 @@ public class WeatherPersistenceService {
                 ));
 
         //aktuelle Forecasts für Kiel von OpenMeteo abrufen
-        List<WeatherForecast> forecasts = weatherService.getForecast();
+
 
         //über forecasts iterieren
         for (WeatherForecast forecast : forecasts) {
@@ -77,7 +83,7 @@ public class WeatherPersistenceService {
 
             //Prüfen, ob es für diesen Zeitpunkt bereits entity gibt, sonst erstellen
             Optional<WeatherForecastEntity> existing =
-                    weatherForecastRepository.findByLocationIdAndForecastTime(
+                    weatherForecastRepository.findByLocationAndForecastTime(
                             kiel, forecastTime
                     );
             WeatherForecastEntity entity;
