@@ -42,7 +42,7 @@ public class WeatherPersistenceService {
         return new WeatherResponse("Kiel", forecasts);
     }
 
-    private static @NonNull List<WeatherForecast> createForecasts(List<WeatherForecastEntity> entities) {
+    static @NonNull List<WeatherForecast> createForecasts(List<WeatherForecastEntity> entities) {
         List<WeatherForecast> forecasts = new ArrayList<>();
 
         for (WeatherForecastEntity entity : entities) {
@@ -55,8 +55,7 @@ public class WeatherPersistenceService {
 
 
     public List<WeatherForecast> getForecasts(){
-        List<WeatherForecast> forecasts = weatherService.getForecast();
-        return forecasts;
+        return weatherService.getForecast();
     }
     @Transactional
     public void refreshKielForecast(List<WeatherForecast> forecasts){

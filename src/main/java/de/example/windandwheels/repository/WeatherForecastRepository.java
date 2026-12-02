@@ -11,4 +11,6 @@ import java.util.Optional;
 public interface WeatherForecastRepository extends JpaRepository<WeatherForecastEntity, Long> {
     List<WeatherForecastEntity> findByLocationOrderByForecastTimeAsc(LocationEntity location);
     Optional<WeatherForecastEntity> findByLocationAndForecastTime(LocationEntity locationId, LocalDateTime time);
+
+    int findByLocation(LocationEntity location);
 }

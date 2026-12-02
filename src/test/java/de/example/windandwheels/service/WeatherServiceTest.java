@@ -41,4 +41,8 @@ class WeatherServiceTest {
 
 
     }
+    @Test
+    void shouldGetForecasts(){
+
+    }
 }
