@@ -98,8 +98,41 @@ public class WeatherPersistenceServiceTest {
     }
 
     @Test
-    void refreshKielShouldNotCreateDuplicates(){
+    void refreshKielShouldUpdateExistingForecast(){
+        LocationEntity kiel = new LocationEntity(
+                "Kiel",
+                54,
+                10);
+        locationRepository.save(kiel);
 
+        WeatherForecastEntity savedFirst = createFakeForecastEntity(kiel,12,12);
+        WeatherForecastEntity savedSecond = createFakeForecastEntity(kiel,13,12);
+        List<WeatherForecastEntity> entities = List.of(savedFirst,savedSecond);
+        List<WeatherForecast> forecasts = WeatherPersistenceService.createForecasts(entities);
+        weatherPersistenceService.refreshKielForecast(forecasts);
+        List<WeatherForecastEntity> stored =
+                weatherForecastRepository
+                        .findByLocationOrderByForecastTimeAsc(kiel);
+        assertEquals(1,stored.size());
+        assertEquals(13,stored.getFirst().getTemperature());
     }
+    @Test
+    void refreshKielShouldNotCreateDuplicates(){
+        LocationEntity kiel = new LocationEntity(
+                "Kiel",
+                54,
+                10);
+        locationRepository.save(kiel);
 
+        WeatherForecastEntity savedFirst = createFakeForecastEntity(kiel,13,12);
+        WeatherForecastEntity savedSecond = createFakeForecastEntity(kiel,13,12);
+        List<WeatherForecastEntity> entities = List.of(savedFirst,savedSecond);
+        List<WeatherForecast> forecasts = WeatherPersistenceService.createForecasts(entities);
+        weatherPersistenceService.refreshKielForecast(forecasts);
+        List<WeatherForecastEntity> stored =
+                weatherForecastRepository
+                        .findByLocationOrderByForecastTimeAsc(kiel);
+        assertEquals(1,stored.size());
+        assertEquals(13,stored.getFirst().getTemperature());
+    }
 }
